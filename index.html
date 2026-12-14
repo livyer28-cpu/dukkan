@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دكان — محوّل الملفات</title>
+<meta name="description" content="محوّل ملفات من دكان: يحوّل الصور وملفات PDF والورد والإكسل والفيديو والصوت والكتب والأرشيف على جهازك، من غير رفع ولا إنترنت.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2542c'/%3E%3Cpath d='M12 24h40l-4-9H16z' fill='%23fbf7ef'/%3E%3Cpath d='M17 27h30v22a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3z' fill='%23fbf7ef'/%3E%3Cpath d='M27 52V37h10v15' fill='%231f5f5b'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#fbf7ef; --ink:#23201b; --muted:#6b6357;
+    --accent:#c2542c; --accent-dark:#a4421f; --teal:#1f5f5b;
+    --line:#e6ddcc; --card:#fffdf8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.75; font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:rgba(251,247,239,.92);position:sticky;top:0;backdrop-filter:blur(6px);z-index:5}
+  .bar{display:flex;align-items:center;gap:12px;height:66px}
+  .logo{width:36px;height:36px;flex:none}
+  .brand{font-weight:700;font-size:20px;letter-spacing:.2px}
+  .brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.2}
+  nav{margin-inline-start:auto;display:flex;gap:18px;font-size:15px}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .kicker{display:inline-block;background:#f0e6d6;color:var(--accent-dark);font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:44px;line-height:1.25;margin:0 0 16px;letter-spacing:-.5px}
+  h1 span{color:var(--accent)}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:34em}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:600;font-size:16px;border:0}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:11px 18px;color:var(--muted);font-size:15px;background:var(--card)}
+  .donut{width:100%;max-width:320px;justify-self:center}
+  section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:86px}
+  h2{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-inline-start:46px}
+  .step::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .license{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .license p{margin:0 0 14px}
+  .license pre{white-space:pre-wrap;background:#f6f1e7;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto}
+  .credit{border-inline-start:3px solid var(--accent);padding-inline-start:14px;color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  footer .sp{margin-inline-start:auto}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:40px}
+    h1{font-size:34px}
+    .donut{order:-1;max-width:220px}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#c2542c"/>
+      <path d="M12 24h40l-4-9H16z" fill="#fbf7ef"/>
+      <path d="M17 27h30v22a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3z" fill="#fbf7ef"/>
+      <path d="M27 52V37h10v15" fill="#1f5f5b"/>
+    </svg>
+    <div class="brand">دكان<small>أدوات رقمية تعمل على جهازك</small></div>
+    <nav>
+      <a href="#features">المميزات</a>
+      <a href="#how">طريقة الاستخدام</a>
+      <a href="#filee">نسخة الويندوز</a>
+      <a href="#license">الترخيص</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <span class="kicker">محوّل الملفات من دكان</span>
+      <h1>اسحب الملف، اختار الصيغة، <span>خلاص</span>.</h1>
+      <p class="lead">
+        حوّل الصور وملفات PDF والورد والإكسل والبوربوينت والفيديو والصوت والكتب والأرشيف،
+        على جهازك نفسه. مفيش رفع، مفيش حساب، ومفيش نت مطلوب.
+      </p>
+      <div class="cta" id="download">
+        <span class="chip" id="soon">المحوّل هيشتغل هنا في المتصفح — قريبًا جدًا</span>
+        <a class="btn ghost" href="#filee">عن نسخة الويندوز</a>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:14px">
+        مفيش تنزيل ومفيش حساب. الملفات بتتحوّل على جهازك ومابتترفعش.
+      </p>
+
+    </div>
+
+    <svg class="donut" viewBox="0 0 260 260" role="img" aria-label="شكل التحويل: ملفات حوالين صيغة">
+      <circle cx="130" cy="130" r="96" fill="none" stroke="#e6ddcc" stroke-width="26"/>
+      <circle cx="130" cy="130" r="96" fill="none" stroke="#c2542c" stroke-width="26"
+              stroke-dasharray="150 453" stroke-linecap="round" transform="rotate(-90 130 130)"/>
+      <circle cx="130" cy="130" r="96" fill="none" stroke="#1f5f5b" stroke-width="26"
+              stroke-dasharray="90 513" stroke-linecap="round" transform="rotate(30 130 130)"/>
+      <circle cx="130" cy="130" r="54" fill="#fffdf8" stroke="#e6ddcc" stroke-width="2"/>
+      <text x="130" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#23201b">PDF</text>
+      <text x="130" y="148" text-anchor="middle" font-size="13" fill="#6b6357">إلى أي صيغة</text>
+    </svg>
+  </div>
+
+  <section id="features">
+    <h2>ليه دكان؟</h2>
+    <p class="sub">كل حاجة بتحصل على جهازك، فملفاتك تفضل ملفاتك.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>ملفاتك ما تطلعش من عندك</h3>
+        <p>التحويل كله محلي. مفيش رفع لأي سيرفر، ولا تسجيل حساب.</p>
+      </div>
+      <div class="card">
+        <h3>بيشتغل بدون إنترنت</h3>
+        <p>افصل النت وحوّل براحتك. البرنامج محتاج الاتصال بس لو حبيت تحدّث نسخته.</p>
+      </div>
+      <div class="card">
+        <h3>مئات الصيغ</h3>
+        <p>صور، PDF، وورد، إكسل، بوربوينت، فيديو، صوت، كتب إلكترونية، أرشيف وملفات بيانات.</p>
+      </div>
+      <div class="card">
+        <h3>دفعة واحدة</h3>
+        <p>حدد ملفات كتير مرة واحدة وحوّلها كلها. مفيش حد أقصى لعدد الملفات أو حجمها.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>طريقة الاستخدام</h2>
+    <p class="sub">تلات خطوات، ومن غير أي تنزيل ولا إعداد.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>افتح الأداة</h3>
+        <p>هتشتغل هنا في المتصفح من غير تنزيل ولا حساب. بنجهّزها دلوقتي، وهتلاقيها في المكان ده.</p>
+      </div>
+      <div class="step">
+        <h3>اسحب الملفات</h3>
+        <p>دوس Ctrl واسحب الملفات. هتفتح دايرة الصيغ اللي تناسب ملفاتك.</p>
+      </div>
+      <div class="step">
+        <h3>اختار الصيغة</h3>
+        <p>ارمي الملفات على الصيغة اللي عايزها، والنتيجة بتتحفظ جانب الملف الأصلي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="filee">
+    <h2>نسخة الويندوز من المحوّل</h2>
+    <p class="sub">نسخة سطح المكتب قيد التجهيز، وهتنزل هنا أول ما تجهز.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>النسخة الحالية</h3>
+        <p>قيد التجهيز — مش متاحة للتحميل دلوقتي. أول ما تبقى جاهزة هتلاقي زرار التحميل في المكان ده.</p>
+      </div>
+      <div class="card">
+        <h3>الأساس</h3>
+        <p>النسخة مبنية على مشروع Filee المفتوح المصدر (رخصة MIT)، والاسم والأيقونة والألوان والنصوص العربية بهوية دكان.</p>
+      </div>
+      <div class="card">
+        <h3>الخصوصية</h3>
+        <p>التحويل بيحصل على الجهاز نفسه. مفيش رفع لأي سيرفر ولا تتبّع.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="license">
+    <h2>الترخيص والحقوق</h2>
+    <p class="sub">النسخة دي مبنية على مشروع Filee المفتوح المصدر، والترخيص محفوظ زي ما هو.</p>
+    <div class="license">
+      <p class="credit">
+        محوّل الملفات في دكان مبني على مشروع <strong>Filee</strong> مفتوح المصدر
+        (<a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener">github.com/KnifeLemon/Filee</a>)،
+        من تأليف <strong>Myeonggu Kim (KnifeLemon)</strong> ومساهمي المشروع.
+        التعديل في النسخة دي هو الاسم والأيقونة والألوان والنصوص العربية باسم «دكان».
+        حقوق المؤلف الأصلي محفوظة، ونص الرخصة تحت منشور كامل زي ما هو.
+      </p>
+      <pre>MIT License
+
+Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+      <p style="color:var(--muted);font-size:14px;margin-top:14px">
+        المكونات الخارجية المدمجة في البرنامج بتحتفظ برخصها الخاصة.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>دكان — أدوات رقمية تعمل على جهازك.</span>
+  <span class="sp">© ٢٠٢٦ دكان</span>
+</footer>
+
+</body>
+</html>
